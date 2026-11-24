@@ -8,41 +8,56 @@ async function getPublishedContentCount() {
   );
 
   if (!response.ok) {
-    throw new Error(`Não foi possível consultar a API do TabNews: ${response.status}`);
+    throw new Error(
+      `Não foi possível consultar a API do TabNews: ${response.status}`,
+    );
   }
 
   const totalRows = response.headers.get("x-pagination-total-rows");
   const count = Number(totalRows);
 
   if (!totalRows || !Number.isSafeInteger(count)) {
-    throw new Error("A API do TabNews não retornou o total de conteúdos publicados.");
+    throw new Error(
+      "A API do TabNews não retornou o total de conteúdos publicados.",
+    );
   }
 
   return count;
 }
 
-async function PublishedContentCount() {
+async function getPublishedContentCountOrNull() {
   try {
-    const publishedContentCount = await getPublishedContentCount();
-
-    return (
-      <p className="content-count">
-        <strong>{publishedContentCount.toLocaleString("pt-BR")}</strong>{" "}
-        conteúdos publicados no TabNews
-      </p>
-    );
+    return await getPublishedContentCount();
   } catch {
+    return null;
+  }
+}
+
+async function PublishedContentCount() {
+  const publishedContentCount = await getPublishedContentCountOrNull();
+
+  if (publishedContentCount === null) {
     return (
       <p className="content-count">
         Confira os conteúdos publicados no TabNews
       </p>
     );
   }
+
+  return (
+    <p className="content-count">
+      <strong>{publishedContentCount.toLocaleString("pt-BR")}</strong> conteúdos
+      publicados no TabNews
+    </p>
+  );
 }
 
 function PublishedContentCountFallback() {
   return (
-    <p className="content-count content-count-loading" aria-label="Carregando total de conteúdos">
+    <p
+      className="content-count content-count-loading"
+      aria-label="Carregando total de conteúdos"
+    >
       <span className="content-count-skeleton" aria-hidden="true" />
       conteúdos publicados no TabNews
     </p>

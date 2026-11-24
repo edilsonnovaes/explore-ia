@@ -1,32 +1,39 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const Confetti = dynamic(() => import("react-confetti"), {
   ssr: false,
 });
 
+const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
+
+function subscribeToMotionPreference(onChange) {
+  const mediaQuery = window.matchMedia(reducedMotionQuery);
+  mediaQuery.addEventListener("change", onChange);
+
+  return () => mediaQuery.removeEventListener("change", onChange);
+}
+
+function getMotionPreference() {
+  return !window.matchMedia(reducedMotionQuery).matches;
+}
+
+function getServerMotionPreference() {
+  return false;
+}
+
 export default function ConfettiCelebration() {
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  const [isEnabled, setIsEnabled] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setIsEnabled(!mediaQuery.matches);
-
-    function updatePreference() {
-      setIsEnabled(!mediaQuery.matches);
-    }
-
-    mediaQuery.addEventListener("change", updatePreference);
-
-    return () => mediaQuery.removeEventListener("change", updatePreference);
-  }, []);
+  const isEnabled = useSyncExternalStore(
+    subscribeToMotionPreference,
+    getMotionPreference,
+    getServerMotionPreference,
+  );
 
   useEffect(() => {
     if (!isEnabled) {
-      setDimensions({ width: 0, height: 0 });
       return;
     }
 
