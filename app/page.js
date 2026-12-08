@@ -70,7 +70,7 @@ export default function Home() {
       <ConfettiCelebration />
       <section className="construction">
         <p className="eyebrow">Uma novidade está sendo preparada</p>
-        <h1>Em construção</h1>
+        <h1>Home quebrada de propósito</h1>
         <p className="description">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
