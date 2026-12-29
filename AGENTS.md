@@ -29,4 +29,5 @@
 
 - Preserve os padrões do Next.js App Router e mantenha componentes no servidor por padrão; use componentes cliente apenas quando houver necessidade de interatividade no navegador.
 - Antes de adicionar dependências ou ferramentas, verifique se as existentes atendem à necessidade.
+- Evite mocks nos testes; prefira testar funções puras ou usar dependências reais.
 - Ao concluir mudanças, execute as verificações relevantes disponíveis no `package.json`.

@@ -1,4 +1,8 @@
 import { getPostgresPool } from "../../../../lib/postgres.js";
+import {
+  createStatusResponse,
+  createUnavailableStatusResponse,
+} from "../../../../lib/status.js";
 
 export async function GET() {
   try {
@@ -13,29 +17,9 @@ export async function GET() {
         current_setting('max_connections')::int AS max_connections,
         current_setting('server_version') AS postgres_version
     `);
-    const metrics = rows[0];
-
-    return Response.json({
-      status: "ok",
-      database: "connected",
-      lastUpdated: metrics.last_updated,
-      openConnections: metrics.open_connections,
-      maxConnections: metrics.max_connections,
-      postgresVersion: metrics.postgres_version,
-    });
+    return createStatusResponse(rows[0]);
   } catch (error) {
     console.error("PostgreSQL status check failed:", error);
-
-    return Response.json(
-      {
-        status: "error",
-        database: "disconnected",
-        lastUpdated: new Date().toISOString(),
-        openConnections: null,
-        maxConnections: null,
-        postgresVersion: null,
-      },
-      { status: 503 },
-    );
+    return createUnavailableStatusResponse();
   }
 }
