@@ -5,6 +5,12 @@
 - Evitar adicionar complexidade desnecessária.
 - Documentar novas funcionalidades ou mudanças estruturais quando necessário.
 
+## Fluxo de trabalho
+
+- Siga o GitHub Flow: antes de iniciar qualquer mudança, atualize a `main` local com a `main` remota e crie uma branch de trabalho a partir dela.
+- Abra um pull request para integrar a mudança na `main` e faça o merge somente após as verificações e aprovações necessárias.
+- Depois do merge, apague a branch de trabalho tanto localmente quanto remotamente.
+
 ## Stack e estrutura
 
 - Aplicação web em JavaScript, com Next.js (App Router) e React.
